@@ -89,6 +89,7 @@
       <li><a href="../">Pengantar</a></li>
       <li><a href="../big-picture/" aria-current="page">Big picture</a></li>
       <li><a href="../markup/">Markup dan atribut</a></li>
+      <li><a href="../3d/">Presentasi 3D</a></li>
       <li><a href="../navigasi/">Navigasi</a></li>
       <li><a href="../api/">API JavaScript</a></li>
       <li><a href="../css/">Kustomisasi CSS</a></li>
@@ -142,6 +143,7 @@
     <tr><td>Rich picture</td><td>Situasi yang kompleks, banyak pihak</td><td>Ilustrasi SVG bebas; <code>.dg-box</code>, <code>.dg-label</code>, dan kelas animasi <code>a-*</code></td></tr>
     <tr><td>Business Model Canvas</td><td>Pitch, rencana bisnis</td><td>Slide <code>.bmc</code> dengan 9 blok <code>.bmc-*</code> yang masing-masing bisa di-zoom</td></tr>
     <tr><td>Alur</td><td>Proses, pipeline, langkah kerja</td><td><code>&lt;ol class=&quot;flow&quot;&gt;</code>; langkah masuk bergiliran</td></tr>
+    <tr><td>Lapisan</td><td>Arsitektur sistem, tumpukan teknologi</td><td><code>&lt;ol class=&quot;layers&quot;&gt;</code></td></tr>
     <tr><td>Timeline</td><td>Sejarah, roadmap</td><td><code>&lt;ol class=&quot;timeline&quot;&gt;</code></td></tr>
   </tbody>
 </table>
@@ -233,6 +235,7 @@ python3 peta.py peta.json</code></pre>
     <tr><td><code>dg-head</code></td><td>Isi <code>&lt;marker&gt;</code> untuk mata panah.</td></tr>
     <tr><td><code>bmc</code>, <code>bmc-kp</code> … <code>bmc-rv</code></td><td>Business Model Canvas: kp mitra, ka aktivitas, kr sumber daya, vp nilai, cr relasi, ch kanal, cs pelanggan, co biaya, rv pendapatan. Posisi dan ukuran sudah diatur, desktop dan ponsel.</td></tr>
     <tr><td><code>flow</code>, <code>timeline</code></td><td>Pada <code>&lt;ol&gt;</code>: alur dengan panah, atau garis waktu dengan titik. <code>flow vertical</code> membuat alur ke bawah (di ponsel semua <code>flow</code> vertikal).</td></tr>
+    <tr><td><code>layers</code></td><td>Pada <code>&lt;ol&gt;</code>: pelat isometrik bertumpuk dengan teks di sampingnya, untuk arsitektur atau tumpukan teknologi. Urutan dari atas ke bawah; warna satu pelat lewat <code>--layer</code>.</td></tr>
   </tbody>
 </table>
 <pre><code class="language-html">&lt;section class=&quot;croot-node slide t-7 bmc&quot; id=&quot;kanvas&quot; data-croot-step=&quot;4&quot;&gt;

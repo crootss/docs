@@ -89,6 +89,7 @@
       <li><a href="../">Pengantar</a></li>
       <li><a href="../big-picture/">Big picture</a></li>
       <li><a href="../markup/">Markup dan atribut</a></li>
+      <li><a href="../3d/">Presentasi 3D</a></li>
       <li><a href="../navigasi/" aria-current="page">Navigasi</a></li>
       <li><a href="../api/">API JavaScript</a></li>
       <li><a href="../css/">Kustomisasi CSS</a></li>
@@ -103,11 +104,14 @@
 <table>
   <thead><tr><th>Tombol</th><th>Aksi</th></tr></thead>
   <tbody>
-    <tr><td><kbd>→</kbd> <kbd>↓</kbd> <kbd>Spasi</kbd> <kbd>PageDown</kbd></td><td>Langkah berikutnya</td></tr>
+    <tr><td><kbd>→</kbd> <kbd>↓</kbd> <kbd>Spasi</kbd> <kbd>PageDown</kbd></td><td>Fragmen berikutnya, atau langkah berikutnya bila semua fragmen sudah tampil</td></tr>
     <tr><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>Shift</kbd>+<kbd>Spasi</kbd> <kbd>PageUp</kbd></td><td>Langkah sebelumnya</td></tr>
     <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>Langkah pertama / terakhir</td></tr>
     <tr><td><kbd>Esc</kbd></td><td>Masuk atau keluar overview</td></tr>
     <tr><td><kbd>P</kbd></td><td>Buka jendela presenter</td></tr>
+    <tr><td><kbd>L</kbd></td><td>Laser: titik merah mengikuti mouse</td></tr>
+    <tr><td><kbd>B</kbd></td><td>Layar hitam; tombol maju atau mundur menyalakannya lagi</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Layar penuh</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Cetak atau simpan sebagai PDF, satu langkah per halaman</td></tr>
   </tbody>
 </table>
@@ -132,12 +136,13 @@
 <p>Supaya efek 3D terasa, sebar slide di ruang: beda x, y, <em>dan</em> z, dengan sedikit rotasi. Slide yang semuanya sebidang akan terasa seperti geser datar.</p>
 
 <h2 id="presenter">Mode presenter</h2>
-<p>Tekan <kbd>P</kbd> untuk membuka jendela kedua bagi penyaji. Isinya catatan pembicara langkah yang sedang tampil, judul langkah berikutnya, pengatur waktu (bisa diulang), jam, dan tombol navigasi. Jendela utama dipakai untuk proyektor: pindahkan ke layar proyektor dan buat layar penuh (<kbd>F11</kbd>). Navigasi dari jendela mana pun tersinkron.</p>
+<p>Tekan <kbd>P</kbd> untuk membuka jendela kedua bagi penyaji. Isinya preview langkah sekarang dan yang berikutnya (termasuk fragmen berikutnya), catatan pembicara, pengatur waktu (bisa dijeda dan diulang), jam, dan tombol navigasi. Arahkan mouse di preview langkah sekarang untuk menampilkan titik laser di layar penonton. Jendela utama dipakai untuk proyektor: pindahkan ke layar proyektor dan buat layar penuh (<kbd>F</kbd>). Navigasi dari jendela mana pun tersinkron.</p>
 <p>Catatan pembicara ditulis di dalam node dengan <code>&lt;aside class=&quot;croot-notes&quot;&gt;</code>. Catatan tidak tampil di slide maupun di hasil cetak.</p>
 <pre><code class="language-html">&lt;section class=&quot;croot-node slide&quot; data-croot-step=&quot;3&quot;&gt;
   &lt;h2&gt;Hasil penelitian&lt;/h2&gt;
   &lt;aside class=&quot;croot-notes&quot;&gt;&lt;p&gt;Sebut jumlah responden dulu.&lt;/p&gt;&lt;/aside&gt;
 &lt;/section&gt;</code></pre>
+<p>Untuk memantau waktu, tulis lama presentasi dalam menit di root: <code>data-croot-duration="15"</code>. Jatahnya dibagi rata ke semua langkah; langkah tertentu bisa diberi jatah sendiri dengan <code>data-croot-time="3"</code>. Presenter lalu menampilkan "Sesuai waktu", "Lebih cepat", atau "Terlambat" beserta selisihnya.</p>
 <p>Bila browser memblokir popup, izinkan popup untuk situs deck lalu tekan <kbd>P</kbd> lagi.</p>
 
 <h2 id="cetak">Cetak dan PDF</h2>
@@ -146,6 +151,8 @@
 <pre><code class="language-sh">curl -s https://raw.githubusercontent.com/crootss/crootss/main/tools/pdf.py | python3 - folder-slide hasil.pdf</code></pre>
 <p>Di baliknya, <code>?print=pdf</code> menyiapkan halaman cetak tanpa membuka dialog, lalu menandai <code>&lt;html data-croot-print=&quot;siap&quot;&gt;</code>. Tanda itu juga bisa dipakai alat otomasi lain (Playwright, Puppeteer) sebelum mencetak.</p>
 <ul>
+  <li>Semua fragmen terlihat; grafik <code>&lt;canvas&gt;</code> dan model 3D dicetak sebagai gambar.</li>
+  <li>Tata letak 3D otomatis dicetak dari susunan datarnya. Node dari bidang atau kedalaman lain tidak ikut tergambar di halaman suatu langkah.</li>
   <li>Animasi dimatikan saat dicetak, jadi setiap halaman memperlihatkan keadaan akhirnya.</li>
   <li>Node yang diputar (<code>rx</code>/<code>ry</code>) dicetak datar; posisi, skala, dan <code>rz</code> tetap.</li>
   <li>Aktifkan "Grafik latar belakang" bila warna slide tidak ikut tercetak.</li>
@@ -160,7 +167,7 @@
 </ul>
     </article>
     <nav class="pager" aria-label="Halaman">
-      <a class="prev" href="../markup/" rel="prev"><span>Sebelumnya</span>Markup dan atribut</a>
+      <a class="prev" href="../3d/" rel="prev"><span>Sebelumnya</span>Presentasi 3D</a>
 <a class="next" href="../api/" rel="next"><span>Berikutnya</span>API JavaScript</a>
     </nav>
     <p class="edit"><a href="https://github.com/crootss/docs/edit/main/navigasi/index.html">Perbaiki halaman ini di GitHub</a></p>

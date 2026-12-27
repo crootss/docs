@@ -148,7 +148,7 @@ td:first-child code { white-space: nowrap; }
   border: 1px solid rgba(241, 236, 227, .25);
   border-radius: 999px;
   background: transparent;
-  color: inherit;
+  color: #f1ece3; /* tombol di luar <pre>, tapi di atas latar gelapnya */
   font: 500 12px var(--sans);
   cursor: pointer;
   opacity: .7;

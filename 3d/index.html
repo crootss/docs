@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentasi 3D | crootss</title>
+  <meta name="description" content="Membuat presentasi 3D dengan crootss: tata letak 3D otomatis, model glTF yang kameranya mengikuti klik, isi bertahap, kamera bebas, dan tilt.">
+  <link rel="canonical" href="https://crootss.if.co.id/docs/3d/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="crootss">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://crootss.if.co.id/docs/3d/">
+  <meta property="og:title" content="Presentasi 3D | crootss">
+  <meta property="og:description" content="Membuat presentasi 3D dengan crootss: tata letak 3D otomatis, model glTF yang kameranya mengikuti klik, isi bertahap, kamera bebas, dan tilt.">
+  <meta property="og:image" content="https://crootss.if.co.id/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://crootss.if.co.id/favicon.ico">
+  <link rel="alternate" type="text/markdown" href="https://crootss.if.co.id/llms.txt" title="crootss untuk LLM">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://crootss.if.co.id/docs/3d/#article",
+      "headline": "Presentasi 3D",
+      "description": "Membuat presentasi 3D dengan crootss: tata letak 3D otomatis, model glTF yang kameranya mengikuti klik, isi bertahap, kamera bebas, dan tilt.",
+      "url": "https://crootss.if.co.id/docs/3d/",
+      "inLanguage": "id",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://crootss.if.co.id/#website"
+      },
+      "about": {
+        "@id": "https://crootss.if.co.id/#software"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "crootss",
+        "url": "https://crootss.if.co.id/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "crootss",
+          "item": "https://crootss.if.co.id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dokumentasi",
+          "item": "https://crootss.if.co.id/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Presentasi 3D",
+          "item": "https://crootss.if.co.id/docs/3d/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../docs.css">
+  <script type="module" src="../docs.js"></script>
+</head>
+<body>
+<a class="skip" href="#isi-halaman">Lompat ke isi</a>
+<header class="top">
+  <a class="brand" href="https://crootss.if.co.id/">crootss</a>
+  <a class="brand-sub" href="../">dokumentasi</a>
+  <nav class="top-links" aria-label="Tautan luar">
+    <a href="https://github.com/crootss/crootss">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Dokumentasi">
+    <ul>
+      <li><a href="../">Pengantar</a></li>
+      <li><a href="../big-picture/">Big picture</a></li>
+      <li><a href="../markup/">Markup dan atribut</a></li>
+      <li><a href="../3d/" aria-current="page">Presentasi 3D</a></li>
+      <li><a href="../navigasi/">Navigasi</a></li>
+      <li><a href="../api/">API JavaScript</a></li>
+      <li><a href="../css/">Kustomisasi CSS</a></li>
+      <li><a href="../tema/">Tema</a></li>
+      <li><a href="../lokal/">Menjalankan di komputer</a></li>
+    </ul>
+  </nav>
+  <main id="isi-halaman">
+    <article>
+      <h1>Presentasi 3D</h1>
+<p>Halaman ini membahas cara menyusun slide di ruang 3D tanpa menghitung koordinat, menampilkan model 3D, dan memunculkan isi per klik. Contoh jadinya: <a href="https://crootss.if.co.id/3d/">crootss.if.co.id/3d</a>. Butuh crootss v0.7.0 ke atas.</p>
+
+<h2 id="tata-letak">Tata letak otomatis</h2>
+<p>Tulis <code>data-croot-layout</code> pada root, lalu slide cukup diberi <code>data-croot-step</code>:</p>
+<pre><code class="language-html">&lt;main class=&quot;croot-viewport&quot; data-croot data-croot-layout=&quot;ring&quot;&gt;
+  &lt;div class=&quot;croot-stage&quot;&gt;
+    &lt;section class=&quot;croot-node slide t-1&quot; data-croot-step=&quot;1&quot;&gt;…&lt;/section&gt;
+    &lt;section class=&quot;croot-node slide t-2&quot; data-croot-step=&quot;2&quot;&gt;…&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+<table>
+  <thead><tr><th>Nilai</th><th>Susunan</th><th>Cocok untuk</th></tr></thead>
+  <tbody>
+    <tr><td><code>ring</code></td><td>Cincin; dunia berputar saat berpindah</td><td>5 sampai 12 slide yang setara</td></tr>
+    <tr><td><code>helix</code></td><td>Tangga putar ke bawah</td><td>Deck panjang</td></tr>
+    <tr><td><code>tunnel</code></td><td>Berderet menjauh; kamera menembus slide</td><td>Cerita berurutan, peluncuran produk</td></tr>
+    <tr><td><code>stairs</code></td><td>Naik ke kanan sambil menjauh</td><td>Tahapan, peta jalan</td></tr>
+    <tr><td><code>grid</code></td><td>Dinding datar</td><td>Ringkasan, galeri</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><strong><kbd>Esc</kbd></strong> membuka susunan 3D menjadi dinding datar sehingga semua slide terlihat. Bila root punya <code>data-croot-overview</code>, yang tampil tetap <a href="../big-picture/">big picture</a>.</li>
+  <li>Slide yang punya posisi sendiri (<code>data-croot-x</code>, <code>ry</code>, dan seterusnya) dan node anak tidak ikut diatur.</li>
+  <li>Jarak dihitung dari ukuran slide terbesar, jadi susunannya juga menyesuaikan di ponsel.</li>
+  <li>Dari JavaScript: <code>deck.layout('tunnel')</code> mengganti susunan saat presentasi berjalan.</li>
+</ul>
+
+<h2 id="bertahap">Isi bertahap</h2>
+<p>Elemen ber-<code>data-croot-fragment</code> muncul satu per satu saat tombol maju ditekan, sebelum kamera pindah ke slide berikutnya.</p>
+<pre><code class="language-html">&lt;ul&gt;
+  &lt;li data-croot-fragment&gt;Muncul di klik pertama&lt;/li&gt;
+  &lt;li data-croot-fragment&gt;Klik kedua&lt;/li&gt;
+&lt;/ul&gt;
+&lt;img data-croot-fragment=&quot;2&quot; data-croot-fx=&quot;depth&quot; src=&quot;grafik.png&quot; alt=&quot;Grafik hasil&quot;&gt;</code></pre>
+<ul>
+  <li>Tanpa nomor, urutannya mengikuti HTML. Nomor yang sama muncul bersamaan; pada contoh di atas, gambar muncul bersama butir kedua.</li>
+  <li>Efek lewat <code>data-croot-fx</code>: <code>zoom</code> (membesar), <code>depth</code> (datang dari depan layar), <code>focus</code> (meredup saat fragmen berikutnya muncul), <code>mark</code> (selalu terlihat, hanya diberi class untuk kamu gayakan). Tanpa atribut ini, elemen naik sambil memudar masuk.</li>
+  <li>Class: <code>croot-shown</code> untuk yang sudah muncul, <code>croot-now</code> untuk yang terakhir muncul.</li>
+  <li>Tanpa JavaScript, di overview, dan di PDF, semua fragmen terlihat.</li>
+</ul>
+
+<h2 id="model">Model 3D</h2>
+<p>Model glTF (<code>.glb</code>) dari Blender, SketchUp, atau CAD bisa tampil langsung di slide. Muat modul tambahan <code>croot-model.js</code>, lalu pakai elemen <code>&lt;model-viewer&gt;</code>. Sudut pandang ditulis di langkah atau di fragmennya, dan kamera model bergerak halus ke sana:</p>
+<pre><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;https://cdn.jsdelivr.net/gh/crootss/crootss@v0.7.0/croot-model.min.js&quot;&gt;&lt;/script&gt;
+
+&lt;section class=&quot;croot-node slide split t-1&quot; data-croot-step=&quot;3&quot; data-croot-view=&quot;35deg 78deg 9m&quot;&gt;
+  &lt;div&gt;
+    &lt;h2&gt;Mesin&lt;/h2&gt;
+    &lt;p data-croot-fragment data-croot-view=&quot;20deg 65deg 3m&quot; data-croot-view-target=&quot;0m 3.6m 0m&quot;&gt;Bagian atas&lt;/p&gt;
+    &lt;p data-croot-fragment data-croot-view=&quot;60deg 110deg 4m&quot; data-croot-view-target=&quot;0m 0.5m 0m&quot;&gt;Bagian bawah&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;model-viewer src=&quot;mesin.glb&quot; alt=&quot;Mesin, tampak samping&quot; camera-controls disable-zoom
+    min-camera-orbit=&quot;auto auto 1m&quot; max-camera-orbit=&quot;auto 180deg 12m&quot;&gt;&lt;/model-viewer&gt;
+&lt;/section&gt;</code></pre>
+<table>
+  <thead><tr><th>Atribut</th><th>Arti</th></tr></thead>
+  <tbody>
+    <tr><td><code>data-croot-view</code></td><td>Posisi kamera: putaran, ketinggian (0deg = dari atas, 90deg = sejajar), jarak</td></tr>
+    <tr><td><code>data-croot-view-target</code></td><td>Titik yang dilihat, dalam meter: x y z</td></tr>
+    <tr><td><code>data-croot-view-fov</code></td><td>Sudut lensa, misalnya <code>25deg</code></td></tr>
+    <tr><td><code>data-croot-view-animation</code></td><td>Nama animasi di dalam model</td></tr>
+    <tr><td><code>data-croot-model</code></td><td>Selector model bila bukan yang pertama di slide itu, misalnya satu model yang dipakai beberapa langkah</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Modul ini memuat <a href="https://modelviewer.dev/">model-viewer</a> dari CDN (sekitar 235 KB terkompresi). Deck tanpa model tidak perlu memuatnya.</li>
+  <li>Tulis <code>min-camera-orbit</code> dan <code>max-camera-orbit</code> bila sudut pandangmu lebih dekat atau lebih rendah dari batas bawaan model-viewer.</li>
+  <li>Di PDF dan jendela presenter, model tampil sebagai gambar dari keadaan terakhirnya. Untuk mencetak, buka deck dengan <code>?print</code> atau pakai <a href="../navigasi/#cetak"><code>pdf.py</code></a>; keduanya memuat semua model lebih dulu. Dengan <kbd>Ctrl</kbd>+<kbd>P</kbd> biasa, model di slide yang belum pernah dibuka tidak ikut tercetak.</li>
+  <li>Isi <code>alt</code> dengan penjelasan model untuk pembaca layar. Usahakan berkas model di bawah 5 MB.</li>
+  <li><a href="../lokal/#luring">Paket luring</a> ikut membawa model dan model-viewer. Model berkompresi Draco atau KTX2 masih mengunduh dekodernya dari internet; pakai <code>.glb</code> tanpa kompresi itu untuk deck luring.</li>
+</ul>
+
+<h2 id="kamera-bebas">Kamera bebas dan tilt</h2>
+<ul>
+  <li><code>data-croot-explore</code> pada root: gulir untuk zoom ke arah mouse, seret untuk menggeser, <kbd>Shift</kbd> + seret untuk memutar ruang; di layar sentuh, cubit dua jari. Tombol navigasi mengembalikan kamera ke slide. Selama atribut ini aktif, teks slide tidak bisa diblok dengan mouse.</li>
+  <li><code>data-croot-tilt="4"</code> pada root: ruang miring sampai 4 derajat mengikuti mouse, sehingga kedalaman terasa. Mati otomatis bila pengguna memilih "kurangi gerakan" di sistemnya.</li>
+</ul>
+
+<h2 id="lapisan">Diagram lapisan</h2>
+<p>Tema menyediakan <code>layers</code>: daftar biasa yang tampil sebagai pelat isometrik bertumpuk, misalnya untuk arsitektur sistem. Urutan HTML dari atas ke bawah.</p>
+<pre><code class="language-html">&lt;ol class=&quot;layers&quot;&gt;
+  &lt;li data-croot-fragment=&quot;3&quot;&gt;&lt;b&gt;Aplikasi&lt;/b&gt; yang dilihat pengguna&lt;/li&gt;
+  &lt;li data-croot-fragment=&quot;2&quot;&gt;&lt;b&gt;Layanan&lt;/b&gt; aturan bisnis&lt;/li&gt;
+  &lt;li data-croot-fragment=&quot;1&quot;&gt;&lt;b&gt;Basis data&lt;/b&gt; penyimpanan&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+<h2 id="kapan">Kapan 3D membantu</h2>
+<ul>
+  <li>Pakai 3D untuk hal yang memang punya ruang: benda, bangunan, lapisan sistem, urutan tahap.</li>
+  <li>Jangan pakai untuk grafik angka. Batang 3D membuat nilai lebih sulit dibandingkan.</li>
+  <li>Satu gerakan per gagasan. Bila penonton mudah pusing, kecilkan <code>data-croot-pullback</code> dan matikan tilt.</li>
+</ul>
+    </article>
+    <nav class="pager" aria-label="Halaman">
+      <a class="prev" href="../markup/" rel="prev"><span>Sebelumnya</span>Markup dan atribut</a>
+<a class="next" href="../navigasi/" rel="next"><span>Berikutnya</span>Navigasi</a>
+    </nav>
+    <p class="edit"><a href="https://github.com/crootss/docs/edit/main/3d/index.html">Perbaiki halaman ini di GitHub</a></p>
+  </main>
+</div>
+<footer class="foot">
+  <p>crootss: open source, GPL-3.0. <a href="https://crootss.if.co.id/">Landing</a> · <a href="https://github.com/crootss">GitHub</a> · <a href="https://crootss.if.co.id/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

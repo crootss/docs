@@ -89,6 +89,7 @@
       <li><a href="../">Pengantar</a></li>
       <li><a href="../big-picture/">Big picture</a></li>
       <li><a href="../markup/" aria-current="page">Markup dan atribut</a></li>
+      <li><a href="../3d/">Presentasi 3D</a></li>
       <li><a href="../navigasi/">Navigasi</a></li>
       <li><a href="../api/">API JavaScript</a></li>
       <li><a href="../css/">Kustomisasi CSS</a></li>
@@ -123,6 +124,8 @@
     <tr><td><code>data-croot-rx</code>, <code>-ry</code>, <code>-rz</code></td><td>Rotasi dalam derajat terhadap sumbu x, y, z. Urutan penerapan: x, lalu y, lalu z.</td></tr>
     <tr><td><code>data-croot-scale</code></td><td>Skala node (default <code>1</code>). Kamera otomatis menyesuaikan, jadi node <code>3</code> kali besar tetap memenuhi layar saat aktif.</td></tr>
     <tr><td><code>data-croot-target</code></td><td>Pada elemen apa pun di dalam root: saat diklik, kamera menuju node yang cocok dengan selector ini, misalnya <code>data-croot-target=&quot;#halo&quot;</code>.</td></tr>
+    <tr><td><code>data-croot-fragment</code></td><td>Pada elemen apa pun di dalam node: muncul per klik sebelum kamera pindah. Nilai angka opsional; angka yang sama muncul bersamaan. Efek lewat <code>data-croot-fx</code>. Lihat <a href="../3d/#bertahap">isi bertahap</a>.</td></tr>
+    <tr><td><code>data-croot-time</code></td><td>Jatah waktu langkah ini dalam menit, dipakai jendela presenter.</td></tr>
     <tr><td><code>data-croot-zoom</code></td><td>Pada gambar, diagram, atau video: saat node-nya aktif, mengetuknya menampilkan elemen itu layar penuh (<kbd>Esc</kbd> menutupnya). Berguna untuk gambar lanskap di ponsel; putar HP saat layar penuh. Di iPhone, yang tidak mendukung layar penuh untuk elemen, gambar dibuka di tab baru.</td></tr>
   </tbody>
 </table>
@@ -136,6 +139,10 @@
     <tr><td><code>data-croot-fit</code></td><td>Porsi layar yang diisi node aktif, default <code>0.9</code>.</td></tr>
     <tr><td><code>data-croot-pullback</code></td><td>Kekuatan efek kamera mundur di tengah perpindahan, default <code>1</code>; <code>0</code> mematikannya.</td></tr>
     <tr><td><code>data-croot-overview</code></td><td>Selector node big picture. Overview membingkai node ini, dan <code>→</code> setelah langkah terakhir kembali ke sana (lihat <a href="../big-picture/">Big picture</a>).</td></tr>
+    <tr><td><code>data-croot-layout</code></td><td>Tata letak 3D otomatis: <code>ring</code>, <code>helix</code>, <code>tunnel</code>, <code>stairs</code>, atau <code>grid</code>. Lihat <a href="../3d/">Presentasi 3D</a>.</td></tr>
+    <tr><td><code>data-croot-explore</code></td><td>Kamera bebas: gulir untuk zoom, seret untuk menggeser, <kbd>Shift</kbd> + seret untuk memutar.</td></tr>
+    <tr><td><code>data-croot-tilt</code></td><td>Kemiringan ruang mengikuti mouse, dalam derajat (tanpa nilai = 5).</td></tr>
+    <tr><td><code>data-croot-duration</code></td><td>Lama presentasi dalam menit; presenter menampilkan apakah kamu terlambat atau lebih cepat.</td></tr>
     <tr><td><code>data-croot-debug</code></td><td>Mode debug: node yang isinya melewati batasnya diberi garis putus merah, elemen penyebabnya ditandai, dan daftarnya ditulis di console. Diperiksa ulang setelah font dan gambar dimuat dan setiap ukuran layar berubah. Hapus sebelum tampil.</td></tr>
   </tbody>
 </table>
@@ -173,7 +180,7 @@
     </article>
     <nav class="pager" aria-label="Halaman">
       <a class="prev" href="../big-picture/" rel="prev"><span>Sebelumnya</span>Big picture</a>
-<a class="next" href="../navigasi/" rel="next"><span>Berikutnya</span>Navigasi</a>
+<a class="next" href="../3d/" rel="next"><span>Berikutnya</span>Presentasi 3D</a>
     </nav>
     <p class="edit"><a href="https://github.com/crootss/docs/edit/main/markup/index.html">Perbaiki halaman ini di GitHub</a></p>
   </main>

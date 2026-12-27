@@ -89,6 +89,7 @@
       <li><a href="../">Pengantar</a></li>
       <li><a href="../big-picture/">Big picture</a></li>
       <li><a href="../markup/">Markup dan atribut</a></li>
+      <li><a href="../3d/">Presentasi 3D</a></li>
       <li><a href="../navigasi/">Navigasi</a></li>
       <li><a href="../api/" aria-current="page">API JavaScript</a></li>
       <li><a href="../css/">Kustomisasi CSS</a></li>
@@ -128,6 +129,10 @@ deck.root.addEventListener(&#x27;croot:enter&#x27;, (e) =&gt; {
     <tr><td><code>options.touch</code></td><td>Aktifkan swipe. Default <code>true</code>.</td></tr>
     <tr><td><code>options.overview</code></td><td>Selector atau elemen node big picture. Default <code>null</code> (bounding box semua node). Atribut <code>data-croot-overview</code> menimpa nilai ini.</td></tr>
     <tr><td><code>options.debug</code></td><td>Tandai node yang isinya meluap dan tulis daftarnya di console. Default <code>false</code>; atribut <code>data-croot-debug</code> menyalakannya.</td></tr>
+    <tr><td><code>options.layout</code></td><td><a href="../3d/#tata-letak">Tata letak otomatis</a>: <code>ring</code>, <code>helix</code>, <code>tunnel</code>, <code>stairs</code>, <code>grid</code>. Default <code>null</code>. Atribut <code>data-croot-layout</code> menimpa nilai ini.</td></tr>
+    <tr><td><code>options.tilt</code></td><td>Kemiringan maksimum mengikuti mouse, dalam derajat. Default <code>0</code> (mati). Atribut <code>data-croot-tilt</code> menimpa nilai ini.</td></tr>
+    <tr><td><code>options.explore</code></td><td>Kamera bebas: gulir, seret, <kbd>Shift</kbd> + seret. Default <code>false</code>; atribut <code>data-croot-explore</code> menyalakannya.</td></tr>
+    <tr><td><code>options.tools</code></td><td>Tombol <kbd>L</kbd>, <kbd>B</kbd>, <kbd>F</kbd>. Default <code>true</code>.</td></tr>
     <tr><td><code>options.presenter</code></td><td>Tombol <kbd>P</kbd> membuka jendela presenter. Default <code>true</code>.</td></tr>
   </tbody>
 </table>
@@ -136,9 +141,12 @@ deck.root.addEventListener(&#x27;croot:enter&#x27;, (e) =&gt; {
 <table>
   <thead><tr><th>Anggota</th><th>Keterangan</th></tr></thead>
   <tbody>
-    <tr><td><code>next()</code>, <code>prev()</code></td><td>Maju atau mundur satu langkah. Dari overview, keduanya kembali ke node terakhir. Dengan big picture, <code>next()</code> di langkah terakhir membuka overview.</td></tr>
+    <tr><td><code>next()</code>, <code>prev()</code></td><td>Maju atau mundur satu fragmen, atau satu langkah bila fragmen di node aktif sudah habis. Dari overview, keduanya kembali ke node terakhir. Dengan big picture, <code>next()</code> di langkah terakhir membuka overview.</td></tr>
     <tr><td><code>goto(target)</code></td><td>Terbang ke node. <code>target</code> berupa index langkah (angka), <code>id</code> (string, boleh diawali <code>#</code> atau <code>#/</code>), atau elemen node. Mengembalikan <code>false</code> bila target tidak valid.</td></tr>
     <tr><td><code>overview(force)</code></td><td>Tanpa argumen: buka/tutup overview. <code>true</code> / <code>false</code>: paksa buka atau tutup.</td></tr>
+    <tr><td><code>layout(nama)</code></td><td>Ganti tata letak 3D saat berjalan. <code>false</code> bila nama tidak dikenal atau semua node punya posisi sendiri.</td></tr>
+    <tr><td><code>fragments</code></td><td><code>{ shown, total }</code> untuk node aktif.</td></tr>
+    <tr><td><code>laser(force)</code>, <code>blackout(force)</code></td><td>Nyalakan atau matikan laser dan layar hitam. Tanpa argumen: ganti keadaan.</td></tr>
     <tr><td><code>presenter()</code></td><td>Buka (atau fokuskan) jendela presenter. Mengembalikan jendelanya, atau <code>null</code> bila popup diblokir.</td></tr>
     <tr><td><code>print()</code></td><td>Siapkan halaman cetak (satu langkah per halaman) lalu buka dialog cetak.</td></tr>
     <tr><td><code>checkOverflow()</code></td><td>Periksa semua node; mengembalikan <code>[{ node, elements }]</code> untuk node yang isinya meluap dan memasang class <code>croot-overflow</code>. Bisa dipanggil tanpa mode debug, misalnya dari tes otomatis.</td></tr>
@@ -159,6 +167,7 @@ deck.root.addEventListener(&#x27;croot:enter&#x27;, (e) =&gt; {
   <tbody>
     <tr><td><code>croot:enter</code></td><td>node yang baru aktif</td><td><code>{ previous, index }</code></td></tr>
     <tr><td><code>croot:leave</code></td><td>node yang ditinggalkan</td><td><code>{ next }</code></td></tr>
+    <tr><td><code>croot:fragment</code></td><td>node aktif, saat fragmen muncul atau hilang</td><td><code>{ shown, total, elements }</code></td></tr>
     <tr><td><code>croot:overview</code></td><td>root</td><td><code>{ current }</code></td></tr>
   </tbody>
 </table>
@@ -201,7 +210,7 @@ document.addEventListener(&#x27;pointerdown&#x27;, wakeHud, { passive: true });
 wakeHud();</code></pre>
 
 <h2 id="util">Utilitas</h2>
-<p>Modul juga mengekspor <code>parseStep(value)</code> (<code>&quot;2.10&quot;</code> → <code>[2, 10]</code>) dan <code>compareStep(a, b)</code> untuk mengurutkan langkah dengan aturan yang sama seperti crootss.</p>
+<p>Modul juga mengekspor <code>parseStep(value)</code> (<code>&quot;2.10&quot;</code> → <code>[2, 10]</code>) dan <code>compareStep(a, b)</code> untuk mengurutkan langkah dengan aturan yang sama seperti crootss, serta <code>LAYOUTS</code>, kumpulan fungsi tata letak <code>(i, n, w, h, aspect) =&gt; ({ x, y, z, rx, ry, rz })</code>. Tambahkan fungsimu sendiri ke <code>LAYOUTS</code> sebelum memanggil <code>croot()</code> dengan <code>data-croot="manual"</code> untuk membuat susunan baru.</p>
     </article>
     <nav class="pager" aria-label="Halaman">
       <a class="prev" href="../navigasi/" rel="prev"><span>Sebelumnya</span>Navigasi</a>
